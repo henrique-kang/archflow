@@ -9,6 +9,7 @@ export type ArchType =
   | 'storage'
   | 'function'
   | 'external'
+  | 'cache'
   | 'generic'
 
 export type IconId =
@@ -24,6 +25,7 @@ export type IconId =
   | 'external'
   | 'webhook'
   | 'function'
+  | 'cache'
   | 'generic'
 
 export interface XY {
@@ -126,6 +128,7 @@ export const ARCH_TYPES: { id: ArchType; label: string; defaultIcon: IconId }[] 
   { id: 'storage', label: 'Storage', defaultIcon: 'storage' },
   { id: 'function', label: 'Função', defaultIcon: 'function' },
   { id: 'external', label: 'Externo', defaultIcon: 'external' },
+  { id: 'cache', label: 'Cache', defaultIcon: 'cache' },
   { id: 'generic', label: 'Genérico', defaultIcon: 'generic' },
 ]
 
@@ -138,6 +141,7 @@ export const TYPE_COLORS: Record<ArchType, string> = {
   storage: '#7fb069', // verde — dados
   function: '#e0985a', // laranja — lambda/função
   external: '#9aa5b5', // cinza-azulado — fora do domínio
+  cache: '#d76b6b', // coral-vermelho dessaturado — cache (Redis/CDN)
   generic: '#8f97a3',
 }
 
