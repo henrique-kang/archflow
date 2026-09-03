@@ -34,6 +34,7 @@ import {
 import { defaultIconFor, typeLabel } from '../model/types'
 import { seedDoc } from '../model/seed'
 import { docToStore, orderNodes, safeVarKey, storeToDoc, type Doc, type StoreShape } from '../model/yaml'
+import { HISTORY_KEY, STORAGE_KEY } from './keys'
 import { flowPlan } from '../lib/flowPlan'
 import { pulsePhasesFrom, type PulsePhase } from '../lib/graph'
 import { debounce, nextFlowColor, uid } from '../lib/utils'
@@ -41,10 +42,7 @@ import { debounce, nextFlowColor, uid } from '../lib/utils'
 export const ALL_FLOWS = '__all__'
 /** Modo automático: anima o diagrama inteiro seguindo as setas, sem configurar fluxo. */
 export const ALL_AUTO = '__auto__'
-// Bumpar a versão da chave quando o diagrama de exemplo mudar: faz o app abrir
-// com o exemplo novo sem apagar o documento salvo anteriormente.
-const STORAGE_KEY = 'archflow.doc.v6'
-const HISTORY_KEY = 'archflow.history.v6'
+export { HISTORY_KEY, STORAGE_KEY } from './keys'
 
 interface Guides {
   x?: number

@@ -145,7 +145,9 @@ export const TYPE_COLORS: Record<ArchType, string> = {
 export const AUTO_EDGE_COLOR = '#7fb3e8'
 
 export function typeColor(data: { archType: ArchType; color?: string }): string {
-  return data.color || TYPE_COLORS[data.archType]
+  // tipo desconhecido (doc salvo por outra versão/branch com um ArchType a mais)
+  // cai no genérico — sem isto o render recebe undefined e derruba o app
+  return data.color || TYPE_COLORS[data.archType] || TYPE_COLORS.generic
 }
 
 export function typeLabel(t: ArchType): string {

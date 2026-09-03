@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from 'react'
+import { HISTORY_KEY, STORAGE_KEY } from './store/keys'
 
 interface State {
   error: Error | null
@@ -41,7 +42,8 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, State> 
           <button
             className="af-btn is-outline is-danger"
             onClick={() => {
-              localStorage.removeItem('archflow.doc.v1')
+              localStorage.removeItem(STORAGE_KEY)
+              localStorage.removeItem(HISTORY_KEY)
               location.reload()
             }}
           >

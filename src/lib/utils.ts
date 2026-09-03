@@ -36,11 +36,18 @@ export function debounce<A extends unknown[]>(fn: (...args: A) => void, ms: numb
   }
 }
 
+/**
+ * Cor usada quando chega algo que não é cor (doc de outra versão, campo
+ * perdido): melhor um cinza do que derrubar o render inteiro.
+ */
+const FALLBACK_COLOR = '#8f97a3'
+const isHex = (v: unknown): v is string => typeof v === 'string'
+
 const FLOW_PALETTE = ['#4caf50', '#42a5f5', '#ab47bc', '#ff9800', '#ef5350', '#26c6da', '#d4e157', '#ec407a']
 
 /** Matiz aproximado (0–360) de um hex; -1 para cinzas. */
 function hueOf(hex: string): number {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
+  const m = isHex(hex) ? /^#?([0-9a-f]{6})$/i.exec(hex.trim()) : null
   if (!m) return -1
   const n = parseInt(m[1], 16)
   const r = ((n >> 16) & 255) / 255
@@ -76,6 +83,7 @@ export function nextFlowColor(used: string[]): string {
 
 /** Converte hex → rgba com alpha. */
 export function withAlpha(hex: string, alpha: number): string {
+  if (!isHex(hex)) return FALLBACK_COLOR
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!m) return hex
   const n = parseInt(m[1], 16)
@@ -88,6 +96,7 @@ export function withAlpha(hex: string, alpha: number): string {
  * Mantém a cor armazenada intacta — só o render usa a variante.
  */
 export function onDark(hex: string): string {
+  if (!isHex(hex)) return FALLBACK_COLOR
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim())
   if (!m) return hex
   const n = parseInt(m[1], 16)
