@@ -75,6 +75,14 @@ export const GLYPHS: Record<IconId, { title: string; paths: string[] }> = {
       'M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5',
     ],
   },
+  cache: {
+    title: 'Cache',
+    paths: [
+      'M5 6.5c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5S15.87 4 12 4 5 5.12 5 6.5z',
+      'M5 6.5v11c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5v-11',
+      'M14 10.8 10.1 14.6h3.6l-3.8 3.3',
+    ],
+  },
   external: {
     title: 'Sistema externo',
     paths: [
