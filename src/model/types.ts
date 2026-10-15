@@ -7,6 +7,7 @@ export type ArchType =
   | 'gateway'
   | 'client'
   | 'storage'
+  | 'cache'
   | 'function'
   | 'external'
   | 'generic'
@@ -21,6 +22,7 @@ export type IconId =
   | 'service'
   | 'queue'
   | 'storage'
+  | 'cache'
   | 'external'
   | 'webhook'
   | 'function'
@@ -124,6 +126,7 @@ export const ARCH_TYPES: { id: ArchType; label: string; defaultIcon: IconId }[] 
   { id: 'gateway', label: 'Gateway', defaultIcon: 'apigw' },
   { id: 'client', label: 'Cliente', defaultIcon: 'client' },
   { id: 'storage', label: 'Storage', defaultIcon: 'storage' },
+  { id: 'cache', label: 'Cache', defaultIcon: 'cache' },
   { id: 'function', label: 'Função', defaultIcon: 'function' },
   { id: 'external', label: 'Externo', defaultIcon: 'external' },
   { id: 'generic', label: 'Genérico', defaultIcon: 'generic' },
@@ -136,6 +139,7 @@ export const TYPE_COLORS: Record<ArchType, string> = {
   gateway: '#a78bdf', // roxo — rede/API
   client: '#5fb8c9', // ciano — quem consome
   storage: '#7fb069', // verde — dados
+  cache: '#e0b84a', // âmbar — cache (Redis/CDN)
   function: '#e0985a', // laranja — lambda/função
   external: '#9aa5b5', // cinza-azulado — fora do domínio
   generic: '#8f97a3',
