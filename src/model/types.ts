@@ -21,6 +21,7 @@ export type IconId =
   | 'service'
   | 'queue'
   | 'storage'
+  | 'cache'
   | 'external'
   | 'webhook'
   | 'function'

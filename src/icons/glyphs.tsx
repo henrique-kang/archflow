@@ -88,6 +88,14 @@ export const GLYPHS: Record<IconId, { title: string; paths: string[] }> = {
       'M8.6 10.8l-2.9 5a3.4 3.4 0 1 0 4.7 1.2h6.2a3.4 3.4 0 1 1-.3 2.2',
     ],
   },
+  cache: {
+    title: 'Cache',
+    paths: [
+      'M5 6.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5S15.9 4 12 4 5 5.1 5 6.5z',
+      'M5 6.5v11c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-11',
+      'M13 8l-3 5.5h2l-1 3.5 3-5.5h-2z',
+    ],
+  },
   generic: {
     title: 'Componente',
     paths: ['M5 5h14v14H5z'],
